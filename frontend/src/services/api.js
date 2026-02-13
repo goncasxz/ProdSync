@@ -2,7 +2,8 @@ import axios from "axios";
 
 // Cria instância do Axios
 export const api = axios.create({
-  baseURL: "https://prodsync.onrender.com",
+  baseURL: "http://localhost:8080", // URL do backend local
+  // baseURL: "https://prodsync.onrender.com",
   headers: { "Content-Type": "application/json" },
 });
 
