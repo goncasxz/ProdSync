@@ -1,9 +1,12 @@
 import axios from "axios";
 
 // Cria instância do Axios
+const baseURL = import.meta.env.MODE === "production"
+  ? "https://prodsync.onrender.com" // URL de Produção (fixa ou via variável de ambiente do servidor de deploy)
+  : import.meta.env.VITE_API_URL;   // URL Local (do seu arquivo .env)
+
 export const api = axios.create({
-  baseURL: "http://localhost:8080", // URL do backend local
-  // baseURL: "https://prodsync.onrender.com",
+  baseURL: baseURL,
   headers: { "Content-Type": "application/json" },
 });
 
